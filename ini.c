@@ -107,9 +107,7 @@ int ini_parse_stream(ini_reader reader, void* stream, ini_handler handler,
     char* new_line;
 #endif
     char section[INI_MAX_SECTION] = "";
-#if INI_ALLOW_MULTILINE
     char prev_name[INI_MAX_NAME] = "";
-#endif
 
     size_t offset;
     char* start;
@@ -237,9 +235,7 @@ int ini_parse_stream(ini_reader reader, void* stream, ini_handler handler,
                 value = ini_lskip(value);
                 ini_rstrip(value, end);
 
-#if INI_ALLOW_MULTILINE
                 name = ini_strncpy0(prev_name, name, sizeof(prev_name));
-#endif
                 /* Valid name[=:]value pair found, call handler */
                 if (!HANDLER(user, section, name, value) && !error)
                     error = lineno;
@@ -249,9 +245,7 @@ int ini_parse_stream(ini_reader reader, void* stream, ini_handler handler,
 #if INI_ALLOW_NO_VALUE
                 *end = '\0';
                 name = ini_rstrip(start, end);
-#if INI_ALLOW_MULTILINE
                 name = ini_strncpy0(prev_name, name, sizeof(prev_name));
-#endif
                 if (!HANDLER(user, section, name, NULL) && !error)
                     error = lineno;
 #else
